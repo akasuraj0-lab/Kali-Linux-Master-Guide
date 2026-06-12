@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kali Linux Master Guide | A-Z Tools & Complete Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e17;--bg2:#0d1321;--bg3:#131a2b;--glass:rgba(13,19,33,0.4);--bG:rgba(0,255,136,0.12);--bS:rgba(255,255,255,0.06);--t1:#e2e8f0;--t2:#94a3b8;--t3:#64748b;--g:#00ff88;--gd:#00cc6a;--bl:#3b82f6;--cy:#06b6d4;--pu:#8b5cf6;--rd:#ef4444;--or:#f59e0b;--sa:'Inter',system-ui,sans-serif;--mo:'Fira Code',monospace;--tr:all .3s cubic-bezier(.4,0,.2,1)}
+[data-theme="light"]{--bg:#f1f5f9;--bg2:#fff;--bg3:#e2e8f0;--glass:rgba(255,255,255,0.5);--bG:rgba(0,200,100,0.2);--bS:rgba(0,0,0,0.08);--t1:#0f172a;--t2:#475569;--t3:#94a3b8}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--sa);background:var(--bg);color:var(--t1);line-height:1.6;overflow-x:hidden;transition:background .5s,color .5s}
+::selection{background:rgba(0,255,136,.2);color:var(--g)}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:3px}
+
+#loader{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10000;transition:opacity .5s,visibility .5s}
+#loader.h{opacity:0;visibility:hidden;pointer-events:none}
+.ll{font-family:var(--mo);font-size:1.5rem;color:var(--g);margin-bottom:2rem}.ll span{color:var(--t1)}
+.lb{width:200px;height:3px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.lbi{height:100%;width:0%;background:var(--g);border-radius:3px;animation:lB 1.5s ease-out forwards;box-shadow:0 0 10px var(--g)}
+@keyframes lB{0%{width:0}50%{width:70%}100%{width:100%}}
+.lt{font-family:var(--mo);font-size:.75rem;color:var(--t3);margin-top:1rem}
+
+.nav{position:fixed;top:0;left:0;right:0;height:72px;background:rgba(10,14,23,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--bS);z-index:1000;transition:var(--tr)}
+[data-theme="light"] .nav{background:rgba(241,245,249,.85)}
+.nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.3)}
+.nc{max-width:1280px;margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem}
+.nb{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.nbi{width:40px;height:40px;background:linear-gradient(135deg,var(--g),var(--cy));border-radius:.75rem;display:flex;align-items:center;justify-content:center;font-family:var(--mo);font-weight:700;font-size:1.1rem;color:#0a0e17}
+.nbt{font-weight:700;font-size:1.125rem;color:var(--t1)}.nbt span{color:var(--g)}
+.nl{display:flex;gap:.25rem;list-style:none}
+.nl a{text-decoration:none;color:var(--t2);font-size:.8125rem;font-weight:500;padding:.5rem .875rem;border-radius:.75rem;transition:var(--tr)}
+.nl a:hover,.nl a.act{color:var(--g);background:rgba(0,255,136,.08)}
+.na{display:flex;gap:.5rem;align-items:center}
+.nbr{width:40px;height:40px;border:1px solid var(--bS);border-radius:.75rem;background:transparent;color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--tr)}
+.nbr:hover{border-color:var(--g);color:var(--g);background:rgba(0,255,136,.05)}
+.mt{display:none}
+
+.rp{position:fixed;top:72px;left:0;height:2px;background:linear-gradient(90deg,var(--g),var(--cy));z-index:999;transition:width .1s linear;box-shadow:0 0 10px var(--g)}
+
+.mm{display:none;position:fixed;top:72px;left:0;right:0;bottom:0;background:rgba(10,14,23,.98);backdrop-filter:blur(20px);z-index:999;padding:2rem 1.5rem;overflow-y:auto}
+.mm.open{display:block}.mm a{display:block;padding:1rem 0;color:var(--t2);text-decoration:none;font-size:1.0625rem;font-weight:500;border-bottom:1px solid var(--bS);transition:var(--tr)}.mm a:hover{color:var(--g)}
+
+.sm{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);z-index:2000;display:none;align-items:flex-start;justify-content:center;padding-top:15vh}
+.sm.open{display:flex}
+.sb{width:90%;max-width:600px;background:var(--bg2);border:1px solid var(--bG);border-radius:1.5rem;overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,.5)}
+.siw{display:flex;align-items:center;padding:1rem 1.5rem;gap:.75rem;border-bottom:1px solid var(--bS)}
+.siw i{color:var(--t3)}.si{flex:1;background:none;border:none;outline:none;color:var(--t1);font-size:1rem;font-family:var(--sa)}.si::placeholder{color:var(--t3)}
+.sr{max-height:400px;overflow-y:auto;padding:.5rem}
+.sri{padding:.875rem 1rem;border-radius:.75rem;cursor:pointer;transition:var(--tr)}.sri:hover{background:rgba(0,255,136,.05)}
+.sri h4{font-size:.875rem;font-weight:600;color:var(--t1);margin-bottom:.25rem}.sri p{font-size:.75rem;color:var(--t3)}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:6rem 1.5rem 4rem;overflow:hidden}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,255,136,.08) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 80% 50%,rgba(6,182,212,.06) 0%,transparent 60%);z-index:0}
+.hgr{position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,136,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,.03) 1px,transparent 1px);background-size:60px 60px;z-index:0}
+.hc{max-width:1280px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:.5rem;padding:.375rem 1rem;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.2);border-radius:50px;font-size:.75rem;font-weight:600;color:var(--g);text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.5rem}
+.bdot{width:6px;height:6px;background:var(--g);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+.ht{font-size:clamp(2.5rem,5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.5rem}
+.gt{background:linear-gradient(135deg,var(--g),var(--cy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hsub{font-size:1.125rem;color:var(--t2);line-height:1.7;margin-bottom:2.5rem;max-width:540px}
+.hbtns{display:flex;gap:1rem;flex-wrap:wrap}
+.bp{display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 2rem;background:linear-gradient(135deg,var(--g),var(--gd));color:#0a0e17;font-weight:700;font-size:.9375rem;border:none;border-radius:1rem;cursor:pointer;transition:var(--tr);text-decoration:none;box-shadow:0 4px 20px rgba(0,255,136,.3)}
+.bp:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,255,136,.4)}
+.bs{display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 2rem;background:rgba(0,255,136,.08);color:var(--g);font-weight:600;font-size:.9375rem;border:1px solid rgba(0,255,136,.2);border-radius:1rem;cursor:pointer;transition:var(--tr);text-decoration:none}
+.bs:hover{background:rgba(0,255,136,.15);border-color:var(--g);transform:translateY(-2px)}
+.hst{display:flex;gap:2.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--bS)}
+.hsv{font-size:1.75rem;font-weight:800;color:var(--g);font-family:var(--mo)}.hsl{font-size:.75rem;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-top:.25rem}
+
+.term{background:rgba(10,14,23,.9);border:1px solid rgba(0,255,136,.15);border-radius:1.5rem;overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,.5),0 0 60px rgba(0,255,136,.05)}
+.th{display:flex;align-items:center;gap:.5rem;padding:.875rem 1.25rem;background:rgba(0,0,0,.3);border-bottom:1px solid var(--bS)}
+.td{width:12px;height:12px;border-radius:50%}.td.r{background:#ef4444}.td.y{background:#f59e0b}.td.g2{background:#22c55e}
+.tht{flex:1;text-align:center;font-family:var(--mo);font-size:.75rem;color:var(--t3)}
+.tb{padding:1.5rem;font-family:var(--mo);font-size:.8125rem;line-height:1.8;min-height:300px}
+.tl{opacity:0;animation:tyL .5s ease forwards}.tl .pr{color:var(--g)}.tl .cm{color:var(--t1)}.tl .op{color:var(--t3)}.tl .hl{color:var(--cy)}.tl .wr{color:var(--or)}
+@keyframes tyL{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+.tc{display:inline-block;width:8px;height:16px;background:var(--g);animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.fd{position:absolute;top:-30px;right:-20px;width:80px;height:80px;background:linear-gradient(135deg,var(--g),var(--cy));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;box-shadow:0 8px 30px rgba(0,255,136,.3);animation:fl 3s ease-in-out infinite;z-index:2}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px) rotate(5deg)}}
+
+.sec{padding:6rem 1.5rem;position:relative}.scc{max-width:1280px;margin:0 auto}
+.sh{text-align:center;margin-bottom:4rem}
+.sl{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mo);font-size:.75rem;font-weight:600;color:var(--g);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
+.sl::before,.sl::after{content:'';width:20px;height:1px;background:var(--g);opacity:.5}
+.st{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:1rem}
+.sd{font-size:1.0625rem;color:var(--t2);max-width:650px;margin:0 auto;line-height:1.7}
+
+.gc{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--bG);border-radius:1.5rem;padding:2rem;transition:var(--tr)}
+.gc:hover{border-color:rgba(0,255,136,.25);box-shadow:0 0 30px rgba(0,255,136,.1);transform:translateY(-4px)}
+
+.disc{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:1.5rem;padding:1.5rem 2rem;display:flex;align-items:flex-start;gap:1rem;margin-bottom:3rem}
+.disc i{color:#f59e0b;min-width:24px;margin-top:2px}.disc p{font-size:.8125rem;color:var(--t2);line-height:1.7}.disc strong{color:#f59e0b}
+
+.abg{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.abc h3{font-size:1.5rem;font-weight:700;margin-bottom:1rem}.abc p{color:var(--t2);line-height:1.8;margin-bottom:1.5rem}
+.abf{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.abi{display:flex;align-items:flex-start;gap:.75rem;padding:1.25rem;background:var(--glass);border:1px solid var(--bS);border-radius:1rem;transition:var(--tr)}
+.abi:hover{border-color:var(--bG);background:rgba(0,255,136,.03)}
+.abic{width:40px;height:40px;min-width:40px;background:rgba(0,255,136,.1);border-radius:.75rem;display:flex;align-items:center;justify-content:center;color:var(--g)}
+.abi h4{font-size:.875rem;font-weight:600;margin-bottom:.25rem}.abi p{font-size:.75rem;color:var(--t3);margin:0;line-height:1.5}
+.sr h3{font-size:1.25rem;font-weight:700;margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem}
+.rl{display:flex;flex-direction:column;gap:.75rem;margin-top:2rem}
+.ri{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--glass);border:1px solid var(--bS);border-radius:1rem}
+.ric{color:var(--g);min-width:20px}.rlb{font-size:.8125rem;color:var(--t3);min-width:100px}.riv{font-size:.875rem;font-weight:600;font-family:var(--mo)}
+
+.itabs{display:flex;gap:.5rem;margin-bottom:2.5rem;justify-content:center;flex-wrap:wrap}
+.itab{padding:.75rem 1.5rem;background:var(--glass);border:1px solid var(--bS);border-radius:1rem;color:var(--t2);font-weight:600;font-size:.875rem;cursor:pointer;transition:var(--tr);display:flex;align-items:center;gap:.5rem}
+.itab:hover{border-color:var(--bG);color:var(--g)}.itab.act{background:rgba(0,255,136,.1);border-color:var(--g);color:var(--g)}
+.ic{display:none}.ic.act{display:block}
+.is{display:flex;flex-direction:column;gap:1.5rem}
+.isp{display:flex;gap:1.5rem;padding:1.5rem;background:var(--glass);border:1px solid var(--bS);border-radius:1.5rem;transition:var(--tr)}
+.isp:hover{border-color:var(--bG);box-shadow:0 0 30px rgba(0,255,136,.08)}
+.sn{width:48px;height:48px;min-width:48px;background:linear-gradient(135deg,var(--g),var(--cy));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.125rem;color:#0a0e17}
+.isc h4{font-size:1.0625rem;font-weight:700;margin-bottom:.5rem}.isc p{font-size:.875rem;color:var(--t2);line-height:1.7}
+.scode{display:inline-block;margin-top:.75rem;padding:.5rem 1rem;background:rgba(0,0,0,.4);border:1px solid var(--bS);border-radius:.75rem;font-family:var(--mo);font-size:.8125rem;color:var(--g)}
+
+.setg{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.setc{position:relative;overflow:hidden}
+.setn{position:absolute;top:-10px;right:-10px;font-size:5rem;font-weight:900;color:rgba(0,255,136,.04);line-height:1}
+.seti{width:48px;height:48px;background:rgba(0,255,136,.1);border-radius:1rem;display:flex;align-items:center;justify-content:center;color:var(--g);margin-bottom:1.25rem}
+.setc h4{font-size:1.0625rem;font-weight:700;margin-bottom:.75rem}.setc p{font-size:.875rem;color:var(--t2);line-height:1.7;margin-bottom:1rem}
+.setc code{display:block;padding:.75rem 1rem;background:rgba(0,0,0,.4);border:1px solid var(--bS);border-radius:.75rem;font-family:var(--mo);font-size:.8125rem;color:var(--g);overflow-x:auto}
+
+.wg{display:grid;grid-template-columns:repeat(5,1fr);gap:1.25rem}
+.way{text-align:center;padding:2rem 1.5rem}
+.wic{width:64px;height:64px;margin:0 auto 1.25rem;background:linear-gradient(135deg,rgba(0,255,136,.15),rgba(6,182,212,.1));border:1px solid rgba(0,255,136,.2);border-radius:1.5rem;display:flex;align-items:center;justify-content:center;color:var(--g);transition:var(--tr)}
+.way:hover .wic{transform:scale(1.1);box-shadow:0 0 30px rgba(0,255,136,.15)}
+.way h4{font-size:.9375rem;font-weight:700;margin-bottom:.5rem}.way p{font-size:.75rem;color:var(--t3);line-height:1.6}
+.wb{display:inline-block;margin-top:.75rem;padding:.25rem .75rem;border-radius:50px;font-size:.6875rem;font-weight:600}
+.wbb{background:rgba(34,197,94,.15);color:#22c55e}.wbi{background:rgba(245,158,11,.15);color:#f59e0b}.wba{background:rgba(239,68,68,.15);color:#ef4444}
+
+.tfg{display:flex;gap:.5rem;margin-bottom:2.5rem;justify-content:center;flex-wrap:wrap}
+.tfb{padding:.625rem 1.25rem;background:var(--glass);border:1px solid var(--bS);border-radius:.75rem;color:var(--t2);font-weight:600;font-size:.8125rem;cursor:pointer;transition:var(--tr)}
+.tfb:hover{border-color:var(--bG);color:var(--g)}.tfb.act{background:rgba(0,255,136,.1);border-color:var(--g);color:var(--g)}
+
+.atzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.25rem}
+.azc{position:relative;overflow:hidden;padding:1.5rem}
+.azl{position:absolute;top:-8px;right:-5px;font-size:4rem;font-weight:900;line-height:1;opacity:.04;color:var(--g)}
+.azh{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem}
+.azi{width:44px;height:44px;min-width:44px;border-radius:.875rem;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+.azi.i1{background:rgba(59,130,246,.12)}.azi.v1{background:rgba(239,68,68,.12)}.azi.w1{background:rgba(245,158,11,.12)}
+.azi.p1{background:rgba(139,92,246,.12)}.azi.wr{background:rgba(6,182,212,.12)}.azi.e1{background:rgba(239,68,68,.12)}
+.azi.s1{background:rgba(236,72,153,.12)}.azi.po{background:rgba(34,197,94,.12)}.azi.f1{background:rgba(59,130,246,.12)}
+.azi.r1{background:rgba(139,92,246,.12)}.azi.se{background:rgba(245,158,11,.12)}
+.azn{font-size:1rem;font-weight:700}.azct{font-size:.625rem;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);font-weight:600}
+.azd{font-size:.8125rem;color:var(--t2);line-height:1.7;margin-bottom:.75rem}
+.azcm{padding:.5rem .75rem;background:rgba(0,0,0,.35);border-radius:.5rem;font-family:var(--mo);font-size:.75rem;color:var(--g);overflow-x:auto;white-space:nowrap}
+.azc.hid{display:none}
+
+.cmdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
+.cmd{cursor:pointer;position:relative;overflow:hidden}
+.cmdh{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.cmdn{font-family:var(--mo);font-size:1.25rem;font-weight:700;color:var(--g)}
+.cmdcp{width:32px;height:32px;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.15);border-radius:.5rem;color:var(--g);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--tr)}
+.cmdcp:hover{background:rgba(0,255,136,.2)}
+.cmds{padding:.625rem .875rem;background:rgba(0,0,0,.4);border-radius:.75rem;font-family:var(--mo);font-size:.8125rem;color:var(--cy);margin-bottom:.75rem}
+.cmdd{font-size:.8125rem;color:var(--t2);line-height:1.6}
+.cmde{margin-top:.75rem;padding:.625rem .875rem;background:rgba(0,0,0,.3);border:1px dashed var(--bS);border-radius:.75rem;font-family:var(--mo);font-size:.75rem;color:var(--t3)}
+.cmde span{color:var(--g)}
+
+.rml{position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--g),var(--cy),var(--pu));transform:translateX(-50%)}
+.rmi{display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;margin-bottom:3rem;align-items:start}
+.rmi:nth-child(even) .rmc{grid-column:3}.rmi:nth-child(even) .rme{grid-column:1}
+.rmdw{display:flex;justify-content:center;padding-top:1.5rem}
+.rmdot{width:20px;height:20px;border-radius:50%;border:3px solid;background:var(--bg);position:relative;z-index:1}
+.rmdot.b{border-color:var(--g);box-shadow:0 0 15px rgba(0,255,136,.3)}
+.rmdot.i{border-color:var(--cy);box-shadow:0 0 15px rgba(6,182,212,.3)}
+.rmdot.a{border-color:var(--pu);box-shadow:0 0 15px rgba(139,92,246,.3)}
+.rmc{padding:2rem}
+.rmlv{font-family:var(--mo);font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem}
+.rmlv.b{color:var(--g)}.rmlv.i{color:var(--cy)}.rmlv.a{color:var(--pu)}
+.rmc h4{font-size:1.25rem;font-weight:700;margin-bottom:1rem}
+.rmt{display:flex;flex-wrap:wrap;gap:.5rem}
+.rmtp{padding:.375rem .875rem;background:rgba(0,255,136,.05);border:1px solid rgba(0,255,136,.1);border-radius:50px;font-size:.75rem;color:var(--t2);transition:var(--tr)}
+.rmtp:hover{background:rgba(0,255,136,.1);border-color:var(--g);color:var(--g)}
+
+.faql{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:.75rem}
+.faqi{background:var(--glass);border:1px solid var(--bS);border-radius:1.5rem;overflow:hidden;transition:var(--tr)}
+.faqi:hover{border-color:var(--bG)}.faqi.open{border-color:rgba(0,255,136,.2)}
+.faqq{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;cursor:pointer;user-select:none}
+.faqq h4{font-size:.9375rem;font-weight:600;padding-right:1rem}
+.faqic{width:32px;height:32px;min-width:32px;background:rgba(0,255,136,.08);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--g);transition:var(--tr)}
+.faqi.open .faqic{background:var(--g);color:#0a0e17;transform:rotate(45deg)}
+.faqa{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faqai{padding:0 1.5rem 1.5rem;font-size:.875rem;color:var(--t2);line-height:1.8}
+
+.rsg{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.rs{text-align:center;padding:2rem 1.5rem}
+.rsic{width:56px;height:56px;margin:0 auto 1.25rem;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.15);border-radius:1.5rem;display:flex;align-items:center;justify-content:center;color:var(--g);transition:var(--tr)}
+.rs:hover .rsic{transform:translateY(-4px);box-shadow:0 0 30px rgba(0,255,136,.15)}
+.rs h4{font-size:.9375rem;font-weight:700;margin-bottom:.5rem}.rs p{font-size:.75rem;color:var(--t3);line-height:1.6;margin-bottom:1rem}
+.rsl{display:inline-flex;align-items:center;gap:.375rem;font-size:.8125rem;font-weight:600;color:var(--g);text-decoration:none;transition:var(--tr)}.rsl:hover{gap:.625rem}
+
+.ctab{text-align:center;max-width:800px;margin:0 auto;padding:4rem 2rem;background:linear-gradient(135deg,rgba(0,255,136,.06),rgba(6,182,212,.04));border:1px solid rgba(0,255,136,.15);border-radius:2rem;position:relative;overflow:hidden}
+.ctab::before{content:'';position:absolute;top:-50%;right:-30%;width:300px;height:300px;background:radial-gradient(circle,rgba(0,255,136,.08),transparent 70%);pointer-events:none}
+.ctab h3{font-size:2rem;font-weight:800;margin-bottom:1rem}
+.ctab p{font-size:1.0625rem;color:var(--t2);line-height:1.8;margin-bottom:2rem;max-width:550px;margin-left:auto;margin-right:auto}
+.ctaem{display:inline-flex;align-items:center;gap:.75rem;padding:1rem 2rem;background:rgba(0,0,0,.4);border:1px solid rgba(0,255,136,.2);border-radius:1rem;font-family:var(--mo);font-size:1.125rem;font-weight:600;color:var(--g);text-decoration:none;transition:var(--tr);margin-bottom:1rem}
+.ctaem:hover{background:rgba(0,255,136,.1);border-color:var(--g);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,255,136,.2)}
+.ctasub{font-size:.8125rem;color:var(--t3)}
+
+footer{background:var(--bg2);border-top:1px solid var(--bS);padding:4rem 1.5rem 2rem}
+.ftc{max-width:1280px;margin:0 auto}
+.ftg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.ftbr p{color:var(--t3);font-size:.875rem;line-height:1.7;margin-top:1rem;max-width:300px}
+.ftsc{display:flex;gap:.75rem;margin-top:1.5rem}
+.fts{width:36px;height:36px;background:var(--glass);border:1px solid var(--bS);border-radius:.75rem;display:flex;align-items:center;justify-content:center;color:var(--t3);transition:var(--tr);text-decoration:none}
+.fts:hover{border-color:var(--g);color:var(--g);background:rgba(0,255,136,.05)}
+.ftcl h5{font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.25rem;color:var(--t1)}
+.ftcl a{display:block;color:var(--t3);text-decoration:none;font-size:.8125rem;padding:.375rem 0;transition:var(--tr)}.ftcl a:hover{color:var(--g)}
+.ftbt{display:flex;align-items:center;justify-content:space-between;padding-top:2rem;border-top:1px solid var(--bS);flex-wrap:wrap;gap:1rem}
+.ftbt p{font-size:.75rem;color:var(--t3)}.ftbl{display:flex;gap:1.5rem}.ftbl a{font-size:.75rem;color:var(--t3);text-decoration:none;transition:var(--tr)}.ftbl a:hover{color:var(--g)}
+.ftcr{text-align:center;padding-top:1.5rem;margin-top:1.5rem;border-top:1px solid var(--bS)}
+.ftcr p{font-size:.875rem;color:var(--t3)}.ftcr strong{color:var(--g);font-weight:700}
+.ftcr .heart{color:var(--rd);display:inline-block;animation:hb 1.5s ease infinite}
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+.btt{position:fixed;bottom:2rem;right:2rem;width:48px;height:48px;background:linear-gradient(135deg,var(--g),var(--gd));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0a0e17;cursor:pointer;border:none;z-index:100;opacity:0;visibility:hidden;transform:translateY(20px);transition:var(--tr);box-shadow:0 4px 20px rgba(0,255,136,.3)}
+.btt.vis{opacity:1;visibility:visible;transform:translateY(0)}.btt:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,255,136,.4)}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}.rv.vis{opacity:1;transform:translateY(0)}
+.rvl{opacity:0;transform:translateX(-30px);transition:opacity .8s ease,transform .8s ease}.rvl.vis{opacity:1;transform:translateX(0)}
+.rvr{opacity:0;transform:translateX(30px);transition:opacity .8s ease,transform .8s ease}.rvr.vis{opacity:1;transform:translateX(0)}
+@keyframes fiu{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+@media(max-width:1024px){.hc{grid-template-columns:1fr;gap:3rem}.abg{grid-template-columns:1fr}.wg{grid-template-columns:repeat(3,1fr)}.atzg{grid-template-columns:repeat(2,1fr)}.rsg{grid-template-columns:repeat(2,1fr)}.ftg{grid-template-columns:1fr 1fr}.rml{left:24px}.rmi{grid-template-columns:auto 1fr}.rme{display:none!important}.rmdw{padding-top:0}}
+@media(max-width:768px){.nl{display:none}.mt{display:flex}.ht{font-size:2.25rem}.hst{gap:1.5rem}.setg{grid-template-columns:1fr}.wg{grid-template-columns:repeat(2,1fr)}.atzg{grid-template-columns:1fr}.rsg{grid-template-columns:1fr}.ftg{grid-template-columns:1fr;gap:2rem}.ftbt{flex-direction:column;text-align:center}.itabs,.tfg{overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;padding-bottom:.5rem}.itab,.tfb{white-space:nowrap;flex-shrink:0}}
+@media(max-width:480px){.hbtns{flex-direction:column}.bp,.bs{justify-content:center;width:100%}.wg{grid-template-columns:1fr}.abf{grid-template-columns:1fr}.hsv{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="ll">&lt;<span>Kali</span>Master/&gt;</div><div class="lb"><div class="lbi"></div></div><div class="lt">Initializing system...</div></div>
+<div class="rp" id="rp"></div>
+
+<nav class="nav" id="navbar"><div class="nc">
+<a href="#" class="nb"><div class="nbi">K</div><div class="nbt">Kali<span>Master</span></div></a>
+<ul class="nl"><li><a href="#about">About</a></li><li><a href="#installation">Install</a></li><li><a href="#tools">A-Z Tools</a></li><li><a href="#commands">Commands</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#faq">FAQ</a></li></ul>
+<div class="na"><button class="nbr" id="searchBtn" aria-label="Search"><i data-lucide="search" style="width:18px;height:18px"></i></button><button class="nbr" id="themeToggle" aria-label="Theme"><i data-lucide="moon" style="width:18px;height:18px" id="themeIcon"></i></button><button class="nbr mt" id="mobToggle" aria-label="Menu"><i data-lucide="menu" style="width:20px;height:20px"></i></button></div>
+</div></nav>
+
+<div class="mm" id="mobileMenu">
+<a href="#about" onclick="closeMob()">About Kali Linux</a><a href="#installation" onclick="closeMob()">Installation</a><a href="#setup" onclick="closeMob()">Setup Guide</a><a href="#tools" onclick="closeMob()">A-Z Tools</a><a href="#commands" onclick="closeMob()">Commands</a><a href="#roadmap" onclick="closeMob()">Roadmap</a><a href="#faq" onclick="closeMob()">FAQ</a><a href="#resources" onclick="closeMob()">Resources</a><a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<div class="sm" id="searchModal"><div class="sb"><div class="siw"><i data-lucide="search" style="width:20px;height:20px"></i><input type="text" class="si" id="searchInput" placeholder="Search tools, commands... (Esc to close)"></div><div class="sr" id="searchResults"><div class="sri" data-target="#about"><h4>About Kali Linux</h4><p>What is Kali? Features & Requirements</p></div><div class="sri" data-target="#tools"><h4>A-Z Tools</h4><p>All Kali tools explained</p></div><div class="sri" data-target="#commands"><h4>Commands</h4><p>Basic Linux commands</p></div><div class="sri" data-target="#roadmap"><h4>Roadmap</h4><p>Learning path</p></div><div class="sri" data-target="#faq"><h4>FAQ</h4><p>Common questions</p></div></div></div></div>
+
+<!-- HERO -->
+<section class="hero" id="hero"><div class="hbg"></div><div class="hgr"></div><div class="hc">
+<div>
+<div class="badge"><span class="bdot"></span> Free & Open Source — 600+ Tools</div>
+<h1 class="ht">Learn <span class="gt">Kali Linux</span> from Beginner to Advanced</h1>
+<p class="hsub">Kali Linux is the world's #1 Penetration Testing OS (पेनट्रेशन टेस्टिंग का सबसे बड़ा OS). 600+ security tools, complete A-Z guide — installation se lekar advanced hacking tak. 🚀</p>
+<div class="hbtns"><a href="#about" class="bp"><i data-lucide="play" style="width:18px;height:18px"></i> Start Learning</a><a href="https://www.kali.org/get-kali/" target="_blank" rel="noopener" class="bs"><i data-lucide="download" style="width:18px;height:18px"></i> Download Kali Linux</a></div>
+<div class="hst"><div><div class="hsv">600+</div><div class="hsl">Security Tools</div></div><div><div class="hsv">10M+</div><div class="hsl">Downloads</div></div><div><div class="hsv">100%</div><div class="hsl">Free & Open</div></div></div>
+</div>
+<div style="position:relative"><div class="fd">🐉</div><div class="term"><div class="th"><span class="td r"></span><span class="td y"></span><span class="td g2"></span><span class="tht">root@kali:~</span></div><div class="tb"><div class="tl" style="animation-delay:.2s"><span class="pr">┌──(root㉿kali)-[~]</span></div><div class="tl" style="animation-delay:.5s"><span class="pr">└─$</span> <span class="cm">neofetch</span></div><div class="tl" style="animation-delay:.8s"><span class="hl">  Kali Linux</span> <span class="op">2024.3 x86_64</span></div><div class="tl" style="animation-delay:1s"><span class="op">  OS:</span> <span class="hl">Kali GNU/Linux</span></div><div class="tl" style="animation-delay:1.2s"><span class="op">  Kernel:</span> <span class="cm">6.5.0-kali</span></div><div class="tl" style="animation-delay:1.4s"><span class="op">  Tools:</span> <span class="wr">600+ installed ⚡</span></div><div class="tl" style="animation-delay:1.8s"><br></div><div class="tl" style="animation-delay:2s"><span class="pr">┌──(root㉿kali)-[~]</span></div><div class="tl" style="animation-delay:2.2s"><span class="pr">└─$</span> <span class="cm">echo "Ready to hack?"</span><span class="tc"></span></div></div></div></div>
+</div></section>
+
+<!-- ABOUT -->
+<section class="sec" id="about" style="background:var(--bg2)"><div class="scc">
+<div class="sh rv"><div class="sl">// About</div><h2 class="st">Kali Linux <span class="gt">क्या है? (What is it?)</span></h2><p class="sd">Offensive Security द्वारा डेवलप Debian-based Linux distribution — Penetration Testing के लिए World's #1 Open Source Platform.</p></div>
+<div class="disc rv"><i data-lucide="alert-triangle" style="width:24px;height:24px;min-width:24px"></i><p><strong>⚠️ Disclaimer:</strong> Kali Linux का उपयोग केवल Ethical Hacking और Legal Penetration Testing के लिए होना चाहिए। बिना अनुमति हैक करना अपराध है। Always take written permission.</p></div>
+<div class="abg"><div class="abc rvl"><h3>🎯 Complete Overview</h3><p>Kali Linux was earlier known as <strong>"BackTrack"</strong>. In 2013, completely rebuilt and launched as Kali Linux. Maintained by <strong>Offensive Security</strong> — <strong>100% free & open source</strong>.</p><p>600+ pre-installed tools for Penetration Testing, Digital Forensics, Reverse Engineering, and Vulnerability Assessment. White Hat Hackers, Security Researchers, and Pentesters use it worldwide.</p><p>Run on Virtual Machine, Dual Boot, Live USB, WSL, or Cloud VPS. Works on Windows, macOS, and Linux.</p></div><div class="rvr"><div class="abf"><div class="abi"><div class="abic"><i data-lucide="shield" style="width:20px;height:20px"></i></div><div><h4>600+ Security Tools</h4><p>Pentesting, Forensics, Reverse Engineering</p></div></div><div class="abi"><div class="abic"><i data-lucide="code" style="width:20px;height:20px"></i></div><div><h4>Open Source</h4><p>Completely free, source code available</p></div></div><div class="abi"><div class="abic"><i data-lucide="refresh-cw" style="width:20px;height:20px"></i></div><div><h4>Regular Updates</h4><p>हर महीने नए tools और updates</p></div></div><div class="abi"><div class="abic"><i data-lucide="users" style="width:20px;height:20px"></i></div><div><h4>Huge Community</h4><p>Millions of users worldwide</p></div></div><div class="abi"><div class="abic"><i data-lucide="monitor" style="width:20px;height:20px"></i></div><div><h4>Multi-Platform</h4><p>VM, Dual Boot, USB, WSL — सब पर चले</p></div></div><div class="abi"><div class="abic"><i data-lucide="file-text" style="width:20px;height:20px"></i></div><div><h4>Fully Customizable</h4><p>Modify as per your needs</p></div></div></div><div class="sr"><h3><i data-lucide="cpu" style="width:20px;height:20px;color:var(--g)"></i> System Requirements</h3><div class="rl"><div class="ri"><span class="ric"><i data-lucide="cpu" style="width:16px;height:16px"></i></span><span class="rlb">Processor</span><span class="riv">Min: 1 GHz | Rec: 2+ GHz</span></div><div class="ri"><span class="ric"><i data-lucide="memory-stick" style="width:16px;height:16px"></i></span><span class="rlb">RAM</span><span class="riv">Min: 2GB | Rec: 4GB+ | VM: 8GB+</span></div><div class="ri"><span class="ric"><i data-lucide="hard-drive" style="width:16px;height:16px"></i></span><span class="rlb">Storage</span><span class="riv">Min: 20GB | Rec: 50GB+</span></div><div class="ri"><span class="ric"><i data-lucide="wifi" style="width:16px;height:16px"></i></span><span class="rlb">Network</span><span class="riv">Wi-Fi Adapter (Monitor Mode)</span></div></div></div></div></div>
+</div></section>
+
+<!-- INSTALLATION -->
+<section class="sec" id="installation"><div class="scc">
+<div class="sh rv"><div class="sl">// Installation</div><h2 class="st">Installation <span class="gt">Guide</span></h2><p class="sd">Kali Linux को different तरीकों से install करें। Choose the right method for your needs.</p></div>
+<div class="itabs rv"><button class="itab act" data-tab="vbox"><i data-lucide="box" style="width:16px;height:16px"></i> VirtualBox</button><button class="itab" data-tab="vmw"><i data-lucide="server" style="width:16px;height:16px"></i> VMware</button><button class="itab" data-tab="dual"><i data-lucide="monitor" style="width:16px;height:16px"></i> Dual Boot</button><button class="itab" data-tab="usb"><i data-lucide="usb" style="width:16px;height:16px"></i> USB Live</button></div>
+<div class="ic act" id="tab-vbox"><div class="is"><div class="isp rv"><div class="sn">1</div><div class="isc"><h4>Download & Install VirtualBox</h4><p>Oracle VirtualBox — free virtualization software.</p><div class="scode">https://www.virtualbox.org/wiki/Downloads</div></div></div><div class="isp rv"><div class="sn">2</div><div class="isc"><h4>Download Kali ISO/OVA</h4><p>Pre-built OVA image (easiest) or ISO from official site.</p><div class="scode">https://www.kali.org/get-kali/#kali-virtual-machines</div></div></div><div class="isp rv"><div class="sn">3</div><div class="isc"><h4>Create VM → Install</h4><p>New → Kali Linux → Debian 64-bit → RAM: 4GB+ → Disk: 50GB+ → Graphical Install → Set language, timezone, partition → Create user (Default: kali/kali)</p></div></div><div class="isp rv"><div class="sn">4</div><div class="isc"><h4>Install Guest Additions</h4><p>For full screen, copy-paste, shared folders (फुल स्क्रीन के लिए जरूरी).</p><div class="scode">sudo apt install virtualbox-guest-x11</div></div></div></div></div>
+<div class="ic" id="tab-vmw"><div class="is"><div class="isp rv"><div class="sn">1</div><div class="isc"><h4>Install VMware</h4><p>Workstation Player (Windows/Linux) or Fusion (macOS).</p><div class="scode">https://www.vmware.com/products/workstation-player.html</div></div></div><div class="isp rv"><div class="sn">2</div><div class="isc"><h4>Download Kali VMware Image</h4><p>Pre-built VM from official site (7z compressed).</p></div></div><div class="isp rv"><div class="sn">3</div><div class="isc"><h4>Extract → Open → Install Tools</h4><p>7-Zip extract → .vmx in VMware → "I copied it" → Change password → Install tools.</p><div class="scode">passwd && sudo apt install open-vm-tools-desktop</div></div></div></div>
+<div class="ic" id="tab-dual"><div class="is"><div class="isp rv"><div class="sn">1</div><div class="isc"><h4>⚠️ Backup Your Data!</h4><p>Disk partition editing involved. Backup all important data first!</p></div></div><div class="isp rv"><div class="sn">2</div><div class="isc"><h4>Create Bootable USB</h4><p>Rufus (Windows) or BalenaEtcher to burn Kali ISO.</p><div class="scode">Rufus: https://rufus.ie</div></div></div><div class="isp rv"><div class="sn">3</div><div class="isc"><h4>Boot + Partition + GRUB</h4><p>BIOS (F2/F12) → USB first → Manual partition → Space for Windows → Install GRUB → Choose Kali/Windows at boot</p></div></div></div>
+<div class="ic" id="tab-usb"><div class="is"><div class="isp rv"><div class="sn">1</div><div class="isc"><h4>Download Live ISO</h4><p>Different from install ISO — for live booting.</p><div class="scode">https://www.kali.org/get-kali/#kali-live</div></div></div><div class="isp rv"><div class="sn">2</div><div class="isc"><h4>Burn → Boot → Run</h4><p>Rufus/Etcher → USB (8GB+) → DD mode → BIOS USB first → "Live system" → Kali runs without installing!</p></div></div></div>
+</div></section>
+
+<!-- SETUP -->
+<section class="sec" id="setup" style="background:var(--bg2)"><div class="scc">
+<div class="sh rv"><div class="sl">// Setup</div><h2 class="st">First Boot <span class="gt">Setup</span></h2><p class="sd">Kali install करने के बाद ये essential steps follow करें।</p></div>
+<div class="setg">
+<div class="gc setc rv"><span class="setn">01</span><div class="seti"><i data-lucide="user-plus" style="width:24px;height:24px"></i></div><h4>User & Password Setup</h4><p>Default (kali/kali) immediately change करें। Strong password रखें।</p><code>passwd<br>sudo passwd root</code></div>
+<div class="gc setc rv"><span class="setn">02</span><div class="seti"><i data-lucide="wifi" style="width:24px;height:24px"></i></div><h4>Network Configuration</h4><p>Wi-Fi/Ethernet connect करें। Check drivers if Wi-Fi not showing.</p><code>ip a<br>sudo systemctl start NetworkManager</code></div>
+<div class="gc setc rv"><span class="setn">03</span><div class="seti"><i data-lucide="download" style="width:24px;height:24px"></i></div><h4>System Update & Upgrade</h4><p>Installation के बाद सबसे पहला काम — पूरी तरह update!</p><code>sudo apt update && sudo apt full-upgrade -y<br>sudo apt autoremove -y</code></div>
+<div class="gc setc rv"><span class="setn">04</span><div class="seti"><i data-lucide="package" style="width:24px;height:24px"></i></div><h4>Essential Packages</h4><p>Must-have tools install करें productivity के लिए।</p><code>sudo apt install git curl wget vim<br>sudo apt install python3-pip nodejs npm</code></div>
+<div class="gc setc rv"><span class="setn">05</span><div class="seti"><i data-lucide="terminal" style="width:24px;height:24px"></i></div><h4>Terminal Customization</h4><p>Install Zsh + Oh-My-Zsh to make terminal pro-level.</p><code>sh -c "$(curl -fsSL https://git.io/zsh-install)"<br>chsh -s /bin/zsh</code></div>
+<div class="gc setc rv"><span class="setn">06</span><div class="seti"><i data-lucide="shield-check" style="width:24px;height:24px"></i></div><h4>Firewall & Security</h4><p>Activate UFW firewall (सिक्योरिटी के लिए जरूरी).</p><code>sudo apt install ufw<br>sudo ufw enable<br>sudo ufw status</code></div>
+</div></div></section>
+
+<!-- WAYS TO USE -->
+<section class="sec" id="ways"><div class="scc">
+<div class="sh rv"><div class="sl">// Methods</div><h2 class="st">Ways to Use <span class="gt">Kali Linux</span></h2><p class="sd">Multiple ways to run Kali — choose as per your need.</p></div>
+<div class="wg">
+<div class="gc way rv"><div class="wic"><i data-lucide="box" style="width:28px;height:28px"></i></div><h4>Virtual Machine</h4><p>Safest & easiest method (सबसे सुरक्षित)</p><span class="wb wbb">Beginner</span></div>
+<div class="gc way rv"><div class="wic"><i data-lucide="monitor" style="width:28px;height:28px"></i></div><h4>Dual Boot</h4><p>Full hardware access (फुल हार्डवेयर)</p><span class="wb wbi">Intermediate</span></div>
+<div class="gc way rv"><div class="wic"><i data-lucide="usb" style="width:28px;height:28px"></i></div><h4>Live USB</h4><p>Portable & fast — no install needed</p><span class="wb wbb">Beginner</span></div>
+<div class="gc way rv"><div class="wic"><i data-lucide="cloud" style="width:28px;height:28px"></i></div><h4>Cloud VPS</h4><p>AWS/Azure — remote access</p><span class="wb wba">Advanced</span></div>
+<div class="gc way rv"><div class="wic"><i data-lucide="terminal" style="width:28px;height:28px"></i></div><h4>WSL</h4><p>Kali inside Windows</p><span class="wb wbi">Intermediate</span></div>
+</div></div></section>
+
+<!-- A-Z TOOLS -->
+<section class="sec" id="tools" style="background:var(--bg2)"><div class="scc">
+<div class="sh rv"><div class="sl">// Arsenal — A to Z</div><h2 class="st">Kali Linux Tools <span class="gt">A to Z</span></h2><p class="sd">Every major tool explained — category-wise with usage commands. 600+ tools में से सबसे important tools की complete list.</p></div>
+<div class="tfg rv">
+<button class="tfb act" data-cat="all">🔥 All</button><button class="tfb" data-cat="info">🔍 Info Gathering</button><button class="tfb" data-cat="vuln">🛡️ Vulnerability</button><button class="tfb" data-cat="web">🌐 Web App</button><button class="tfb" data-cat="pass">🔐 Password</button><button class="tfb" data-cat="wire">📶 Wireless</button><button class="tfb" data-cat="exploit">💀 Exploitation</button><button class="tfb" data-cat="sniff">👃 Sniffing</button><button class="tfb" data-cat="post">🎯 Post Exploit</button><button class="tfb" data-cat="forensic">🔬 Forensics</button><button class="tfb" data-cat="reverse">⚙️ Reverse Eng</button><button class="tfb" data-cat="social">🎭 Social Eng</button>
+</div>
+<div class="atzg" id="toolsGrid">
+
+<div class="gc azc rv" data-cat="wire"><span class="azl">A</span><div class="azh"><div class="azi wr">📶</div><div><div class="azn">Aircrack-ng</div><div class="azct">Wireless Attack</div></div></div><p class="azd">Complete Wi-Fi security suite — WEP/WPA cracking, monitor mode, packet capture & injection (Wi-Fi हैकिंग का राजा).</p><div class="azcm">airmon-ng start wlan0</div></div>
+
+<div class="gc azc rv" data-cat="exploit"><span class="azl">A</span><div class="azh"><div class="azi e1">💀</div><div><div class="azn">Armitage</div><div class="azct">Exploitation — GUI</div></div></div><p class="azd">Graphical frontend for Metasploit — visual target management, automated exploitation. Great for beginners (Metasploit का GUI).</p><div class="azcm">armitage</div></div>
+
+<div class="gc azc rv" data-cat="forensic"><span class="azl">A</span><div class="azh"><div class="azi f1">🔬</div><div><div class="azn">Autopsy</div><div class="azct">Digital Forensics</div></div></div><p class="azd">Digital forensics platform — analyze disk images, recover deleted files, timeline analysis. Used by law enforcement worldwide.</p><div class="azcm">autopsy</div></div>
+
+<div class="gc azc rv" data-cat="exploit"><span class="azl">B</span><div class="azh"><div class="azi e1">💀</div><div><div class="azn">BeEF</div><div class="azct">Browser Exploitation</div></div></div><p class="azd">Browser Exploitation Framework — hook victim's browser, XSS attacks, steal cookies, capture keystrokes via malicious links.</p><div class="azcm">beef-xss</div></div>
+
+<div class="gc azc rv" data-cat="reverse"><span class="azl">B</span><div class="azh"><div class="azi r1">⚙️</div><div><div class="azn">Binwalk</div><div class="azct">Reverse Engineering</div></div></div><p class="azd">Firmware analysis tool — extract embedded files, analyze firmware images, find hidden data in binaries. Essential for IoT hacking.</p><div class="azcm">binwalk -e firmware.bin</div></div>
+
+<div class="gc azc rv" data-cat="web"><span class="azl">B</span><div class="azh"><div class="azi w1">🌐</div><div><div class="azn">Burp Suite</div><div class="azct">Web Application Testing</div></div></div><p class="azd">World's #1 web app security tool — Proxy, Scanner, Intruder, Repeater. Everything for web pentesting (वेब टेस्टिंग का राजा).</p><div class="azcm">burpsuite</div></div>
+
+<div class="gc azc rv" data-cat="post"><span class="azl">C</span><div class="azh"><div class="azi po">🎯</div><div><div class="azn">CrackMapExec</div><div class="azct">Post Exploitation</div></div></div><p class="azd">Swiss army knife for network pentesting — SMB, WinRM, SSH, SQL execution. Active Directory enumeration & exploitation.</p><div class="azcm">crackmapexec smb 192.168.1.0/24</div></div>
+
+<div class="gc azc rv" data-cat="web"><span class="azl">C</span><div class="azh"><div class="azi w1">🌐</div><div><div class="azn">Commix</div><div class="azct">Web — Command Injection</div></div></div><p class="azd">Automated OS command injection exploitation — detect & exploit command injection flaws. Multiple injection techniques.</p><div class="azcm">commix --url="http://target/page.php?id=1"</div></div>
+
+<div class="gc azc rv" data-cat="web"><span class="azl">D</span><div class="azh"><div class="azi w1">🌐</div><div><div class="azn">Dirb</div><div class="azct">Web — Directory Brute Force</div></div></div><p class="azd">Web content scanner — finds hidden directories & files using wordlists. Essential for web recon (हिडन डायरेक्ट्रीज़ खोजता है).</p><div class="azcm">dirb http://target.com /usr/share/wordlists/dirb/common.txt</div></div>
+
+<div class="gc azc rv" data-cat="info"><span class="azl">D</span><div class="azh"><div class="azi i1">🔍</div><div><div class="azn">Dnsrecon</div><div class="azct">Info Gathering — DNS</div></div></div><p class="azd">DNS enumeration & reconnaissance — zone transfer, brute force, cache snooping, SRV record enumeration.</p><div class="azcm">dnsrecon -d target.com</div></div>
+
+<div class="gc azc rv" data-cat="sniff"><span class="azl">E</span><div class="azh"><div class="azi s1">👃</div><div><div class="azn">Ettercap</div><div class="azct">Sniffing & Spoofing — MITM</div></div></div><p class="azd">Comprehensive MITM attack tool — ARP poisoning, packet sniffing, DNS spoofing. GUI & CLI both available.</p><div class="azcm">ettercap -G</div></div>
+
+<div class="gc azc rv" data-cat="info"><span class="azl">E</span><div class="azh"><div class="azi i1">🔍</div><div><div class="azn">Enum4linux</div><div class="azct">Info Gathering — SMB</div></div></div><p class="azd">SMB/NetBIOS enumeration for Windows — extract users, groups, shares, passwords from Windows systems.</p><div class="azcm">enum4linux -a 192.168.1.1</div></div>
+
+<div class="gc azc rv" data-cat="forensic"><span class="azl">F</span><div class="azh"><div class="azi f1">🔬</div><div><div class="azn">Foremost</div><div class="azct">Digital Forensics — Recovery</div></div></div><p class="azd">File recovery using file carving — recover deleted images, documents, videos from disk images.</p><div class="azcm">foremost -i disk.img -o /recovered/</div></div>
+
+<div class="gc azc rv" data-cat="pass"><span class="azl">F</span><div class="azh"><div class="azi p1">🔐</div><div><div class="azn">Fcrackzip</div><div class="azct">Password — ZIP Cracker</div></div></div><p class="azd">Fast ZIP password cracker — brute force and dictionary attacks on password-protected ZIP files.</p><div class="azcm">fcrackzip -u -D -p wordlist.txt archive.zip</div></div>
+
+<div class="gc azc rv" data-cat="reverse"><span class="azl">G</span><div class="azh"><div class="azi r1">⚙️</div><div><div class="azn">Ghidra</div><div class="azct">Reverse Engineering</div></div></div><p class="azd">NSA's reverse engineering framework — decompile binaries, analyze malware, disassemble executables. Free & powerful alternative to IDA Pro.</p><div class="azcm">ghidra</div></div>
+
+<div class="gc azc rv" data-cat="web"><span class="azl">G</span><div class="azh"><div class="azi w1">🌐</div><div><div class="azn">Gobuster</div><div class="azct">Web — Directory Brute Force</div></div></div><p class="azd">Fast directory/file & DNS brute-forcing — written in Go, very fast. Directory, DNS, vhost enumeration modes.</p><div class="azcm">gobuster dir -u http://target -w wordlist.txt</div></div>
+
+<div class="gc azc rv" data-cat="pass"><span class="azl">H</span><div class="azh"><div class="azi p1">🔐</div><div><div class="azn">Hashcat</div><div class="azct">Password Cracking — GPU</div></div></div><p class="azd">World's fastest password recovery tool — GPU-accelerated, 300+ hash types. Dictionary, brute force, rule-based, mask attacks (दुनिया का सबसे तेज़).</p><div class="azcm">hashcat -m 0 hash.txt rockyou.txt</div></div>
+
+<div class="gc azc rv" data-cat="pass"><span class="azl">H</span><div class="azh"><div class="azi p1">🔐</div><div><div class="azn">Hydra</div><div class="azct">Password — Online Brute Force</div></div></div><p class="azd">Online password brute-forcing — attacks SSH, FTP, HTTP, MySQL, RDP and 50+ protocols. Very fast & versatile.</p><div class="azcm">hydra -l admin -P wordlist.txt ssh://192.168.1.1</div></div>
+
+<div class="gc azc rv" data-cat="exploit"><span class="azl">I</span><div class="azh"><div class="azi e1">💀</div><div><div class="azn">Impacket</div><div class="azct">Exploitation — Network</div></div></div><p class="azd">Python library for network protocol interaction — SMB, WMI, LDAP, Kerberos exploitation. Essential for Active Directory attacks.</p><div class="azcm">impacket-psexec domain/user:pass@target</div></div>
+
+<div class="gc azc rv" data-cat="pass"><span class="azl">J</span><div class="azh"><div class="azi p1">🔐</div><div><div class="azn">John the Ripper</div><div class="azct">Password Cracking</div></div></div><p class="azd">Classic password cracker — dictionary, brute force, rainbow table attacks. Supports Unix, Windows, database hashes. Most versatile.</p><div class="azcm">john --wordlist=rockyou.txt hash.txt</div></div>
+
+<div class="gc azc rv" data-cat="wire"><span class="azl">K</span><div class="azh"><div class="azi wr">📶</div><div><div class="azn">Kismet</div><div class="azct">Wireless — Detection</div></div></div><p class="azd">Wireless network detector, sniffer, and IDS — detects hidden Wi-Fi networks, captures packets, WIDS functionality.</p><div class="azcm">kismet</div></div>
+
+<div class="gc azc rv" data-cat="post"><span class="azl">L</span><div class="azh"><div class="azi po">🎯</div><div><div class="azn">LaZagne</div><div class="azct">Post Exploitation — Passwords</div></div></div><p class="azd">Password recovery from local stored passwords — extracts from browsers, WiFi, databases, emails on compromised systems.</p><div class="azcm">laZagne.py all</div></div>
+
+<div class="gc azc rv" data-cat="vuln"><span class="azl">L</span><div class="azh"><div class="azi v1">🛡️</div><div><div class="azn">Lynis</div><div class="azct">Vulnerability — Auditing</div></div></div><p class="azd">Security auditing for Linux/Unix — checks system hardening, compliance, vulnerabilities. Generates detailed reports.</p><div class="azcm">lynis audit system</div></div>
+
+<div class="gc azc rv" data-cat="exploit"><span class="azl">M</span><div class="azh"><div class="azi e1">💀</div><div><div class="azn">Metasploit Framework</div><div class="azct">Exploitation Framework</div></div></div><p class="azd">World's #1 exploitation framework — 2000+ exploits, payloads, encoders. THE tool for pentesting (एक्सप्लॉइटेशन का राजा).</p><div class="azcm">msfconsole</div></div>
+
+<div class="gc azc rv" data-cat="info"><span class="azl">M</span><div class="azh"><div class="azi i1">🔍</div><div><div class="azn">Maltego</div><div class="azct">Info Gathering — OSINT</div></div></div><p class="azd">OSINT & graphical link analysis — visualize relationships between domains, people, emails, IPs. For reconnaissance & threat intelligence.</p><div class="azcm">maltego</div></div>
+
+<div class="gc azc rv" data-cat="info"><span class="azl">M</span><div class="azh"><div class="azi i1">🔍</div><div><div class="azn">Masscan</div><div class="azct">Info Gathering — Scanner</div></div></div><p class="azd">Fastest Internet-scale port scanner — can scan entire Internet in 6 minutes! For large-scale network discovery.</p><div class="azcm">masscan -p1-65535 192.168.1.0/24 --rate=1000</div></div>
+
+<div class="gc azc rv" data-cat="info"><span class="azl">M</span><div class="azh"><div class="azi i1">🔍</div><div><div class="azn">Macchanger</div><div class="azct">Info Gathering — Anonymity</div></div></div><p class="azd">MAC address spoofing — change network interface MAC for anonymity. Essential before wireless attacks.</p><div class="azcm">macchanger -r wlan0</div></div>
+
+<div class="gc azc rv" data-cat="info"><span class="azl">N</span><div class="azh"><div class="azi i1">🔍</div><div><div class="azn">Nmap</div><div class="azct">Network Scanner — #1</div></div></div><p class="azd">Network Mapper — #1 port scanning tool. Discover hosts, ports, services, OS. Scriptable with NSE. Must-know for every pentester (नेटवर्क स्कैनिंग का राजा).</p><div class="azcm">nmap -sV -sC -A -p- 192.168.1.1</div></div>
+
+<div class="gc azc rv" data-cat="vuln"><span class="azl">N</span><div class="azh"><div class="azi v1">🛡️</div><div><div class="azn">Nikto</div><div class="azct">Vulnerability — Web Scanner</div></div></div><p class="azd">Web server vulnerability scanner — detects dangerous files, outdated software, misconfigurations. Checks 6700+ dangerous files.</p><div class="azcm">nikto -h http://target.com</div></div>
+
+<div class="gc azc rv" data-cat="pass"><span class="azl">N</span><div class="azh"><div class="azi p1">🔐</div><div><div class="azn">Ncrack</div><div class="azct">Password — Network Brute Force</div></div></div><p class="azd">Network authentication cracking — brute force SSH, RDP, FTP, Telnet, HTTP and more. By Nmap developers.</p><div class="azcm">ncrack -vv -U users.txt -P pass.txt target:22</div></div>
+
+<div class="gc azc rv" data-cat="post"><span class="azl">P</span><div class="azh"><div class="azi po">🎯</div><div><div class="azn">PowerSploit</div><div class="azct">Post Exploitation — PowerShell</div></div></div><p class="azd">PowerShell post-exploitation framework — code execution, script modification, AV bypass, privilege escalation on Windows.</p><div class="azcm">Import-Module PowerSploit</div></div>
+
+<div class="gc azc rv" data-cat="post"><span class="azl">R</span><div class="azh"><div class="azi po">🎯</div><div><div class="azn">Responder</div><div class="azct">Post Exploitation — LLMNR</div></div></div><p class="azd">LLMNR/NBT-NS poisoner — captures NTLM hashes on local network. One of the most effective AD attack tools. Start and wait for hashes!</p><div class="azcm">responder -I eth0 -wrf</div></div>
+
+<div class="gc azc rv" data-cat="reverse"><span class="azl">R</span><div class="azh"><div class="azi r1">⚙️</div><div><div class="azn">Radare2</div><div class="azct">Reverse Engineering</div></div></div><p class="azd">Advanced reverse engineering — disassemble, debug, analyze binaries. CLI-based, extremely powerful. Alternative to IDA Pro.</p><div class="azcm">r2 binary_file</div></div>
+
+<div class="gc azc rv" data-cat="web"><span class="azl">S</span><div class="azh"><div class="azi w1">🌐</div><div><div class="azn">SQLmap</div><div class="azct">Web — SQL Injection</div></div></div><p class="azd">Automated SQL injection tool — detect & exploit SQLi flaws. Supports MySQL, PostgreSQL, Oracle, MSSQL. Can dump entire databases!</p><div class="azcm">sqlmap -u "http://target/page?id=1" --dbs</div></div>
+
+<div class="gc azc rv" data-cat="exploit"><span class="azl">S</span><div class="azh"><div class="azi e1">💀</div><div><div class="azn">SearchSploit</div><div class="azct">Exploitation — Offline Search</div></div></div><p class="azd">Offline Exploit-DB search — find exploits for any software version without internet.</p><div class="azcm">searchsploit apache 2.4</div></div>
+
+<div class="gc azc rv" data-cat="social"><span class="azl">S</span><div class="azh"><div class="azi se">🎭</div><div><div class="azn">SET (Social Engineering Toolkit)</div><div class="azct">Social Engineering</div></div></div><p class="azd">#1 social engineering framework — phishing, credential harvesting, payload creation. For awareness testing only!</p><div class="azcm">setoolkit</div></div>
+
+<div class="gc azc rv" data-cat="vuln"><span class="azl">T</span><div class="azh"><div class="azi v1">🛡️</div><div><div class="azn">TestSSL</div><div class="azct">Vulnerability — SSL/TLS</div></div></div><p class="azd">SSL/TLS security testing — checks heartbleed, POODLE, BEAST, CRIME & other SSL vulnerabilities.</p><div class="azcm">testssl.sh https://target.com</div></div>
+
+<div class="gc azc rv" data-cat="info"><span class="azl">U</span><div class="azh"><div class="azi i1">🔍</div><div><div class="azn">Unicornscan</div><div class="azct">Info Gathering — Fast Scanner</div></div></div><p class="azd">High-speed async network scanner — faster than Nmap for initial discovery. Good for large networks.</p><div class="azcm">unicornscan -mT -r1000 192.168.1.0/24</div></div>
+
+<div class="gc azc rv" data-cat="forensic"><span class="azl">V</span><div class="azh"><div class="azi f1">🔬</div><div><div class="azn">Volatility</div><div class="azct">Forensics — Memory Analysis</div></div></div><p class="azd">#1 memory forensics framework — analyze RAM dumps. Extract processes, passwords, network connections from Windows/Linux/Mac.</p><div class="azcm">volatility -f memory.dmp --profile=Win10 pslist</div></div>
+
+<div class="gc azc rv" data-cat="sniff"><span class="azl">W</span><div class="azh"><div class="azi s1">👃</div><div><div class="azn">Wireshark</div><div class="azct">Packet Analyzer — #1</div></div></div><p class="azd">World's #1 network protocol analyzer — capture & analyze traffic in real-time. 3000+ protocols. GUI & CLI (tshark).</p><div class="azcm">wireshark</div></div>
+
+<div class="gc azc rv" data-cat="wire"><span class="azl">W</span><div class="azh"><div class="azi wr">📶</div><div><div class="azn">Wifite</div><div class="azct">Wireless — Automated</div></div></div><p class="azd">Automated wireless auditing — auto-discovers, targets, and cracks Wi-Fi networks. WEP, WPA, WPS attacks.</p><div class="azcm">wifite</div></div>
+
+<div class="gc azc rv" data-cat="web"><span class="azl">W</span><div class="azh"><div class="azi w1">🌐</div><div><div class="azn">WPScan</div><div class="azct">Web — WordPress Scanner</div></div></div><p class="azd">#1 WordPress vulnerability scanner — detects WP version, plugins, themes, users, known vulnerabilities.</p><div class="azcm">wpscan --url http://target.com --enumerate u,p,t</div></div>
+
+<div class="gc azc rv" data-cat="info"><span class="azl">W</span><div class="azh"><div class="azi i1">🔍</div><div><div class="azn">WhatWeb</div><div class="azct">Info Gathering — Web Tech</div></div></div><p class="azd">Web technology identifier — identifies CMS, JS libraries, web servers, 1800+ plugins.</p><div class="azcm">whatweb target.com</div></div>
+
+<div class="gc azc rv" data-cat="web"><span class="azl">X</span><div class="azh"><div class="azi w1">🌐</div><div><div class="azn">XSSer</div><div class="azct">Web — XSS Scanner</div></div></div><p class="azd">Automated XSS detection & exploitation — supports GET, POST, cookie injection. Multiple bypass techniques.</p><div class="azcm">xsser --url "http://target.com" --auto</div></div>
+
+<div class="gc azc rv" data-cat="forensic"><span class="azl">X</span><div class="azh"><div class="azi f1">🔬</div><div><div class="azn">Xplico</div><div class="azct">Forensics — Network</div></div></div><p class="azd">Network forensics — extracts emails, HTTP content, VoIP calls from PCAP files.</p><div class="azcm">xplico</div></div>
+
+<div class="gc azc rv" data-cat="sniff"><span class="azl">Y</span><div class="azh"><div class="azi s1">👃</div><div><div class="azn">Yersinia</div><div class="azct">Sniffing — Layer 2 Attack</div></div></div><p class="azd">Layer 2 attack framework — attacks on STP, VLAN, DTP, CDP, DHCP. Network infrastructure attacks.</p><div class="azcm">yersinia -G</div></div>
+
+<div class="gc azc rv" data-cat="web"><span class="azl">Z</span><div class="azh"><div class="azi w1">🌐</div><div><div class="azn">OWASP ZAP</div><div class="azct">Web App Scanner — #1 Free</div></div></div><p class="azd">#1 free web app scanner — automated & manual scanning, proxy, fuzzer, spider. Alternative to Burp Suite. By OWASP.</p><div class="azcm">zaproxy</div></div>
+
+<div class="gc azc rv" data-cat="info"><span class="azl">Z</span><div class="azh"><div class="azi i1">🔍</div><div><div class="azn">Zenmap</div><div class="azct">Info Gathering — Nmap GUI</div></div></div><p class="azd">Official Nmap GUI — visual interface for Nmap. Save & compare scans. Good for beginners who find CLI difficult.</p><div class="azcm">zenmap</div></div>
+
+</div></div></section>
+
+<!-- COMMANDS -->
+<section class="sec" id="commands"><div class="scc">
+<div class="sh rv"><div class="sl">// Commands</div><h2 class="st">Basic <span class="gt">Commands</span></h2><p class="sd">Kali Linux में सबसे ज़रूरी commands हर beginner को आनी चाहिए।</p></div>
+<div class="cmdg">
+<div class="gc cmd rv"><div class="cmdh"><span class="cmdn">pwd</span><button class="cmdcp" onclick="copyCmd('pwd')"><i data-lucide="copy" style="width:14px;height:14px"></i></button></div><div class="cmds">pwd</div><p class="cmdd">Print Working Directory — current folder दिखाता है.</p><div class="cmde"><span>$</span> pwd → /home/kali</div></div>
+<div class="gc cmd rv"><div class="cmdh"><span class="cmdn">ls</span><button class="cmdcp" onclick="copyCmd('ls -la')"><i data-lucide="copy" style="width:14px;height:14px"></i></button></div><div class="cmds">ls [options] [dir]</div><p class="cmdd">List directory contents. -l = details, -a = hidden files.</p><div class="cmde"><span>$</span> ls -la /home/kali</div></div>
+<div class="gc cmd rv"><div class="cmdh"><span class="cmdn">cd</span><button class="cmdcp" onclick="copyCmd('cd')"><i data-lucide="copy" style="width:14px;height:14px"></i></button></div><div class="cmds">cd [directory]</div><p class="cmdd">Change directory. cd ~ = home, cd .. = up one level.</p><div class="cmde"><span>$</span> cd /var/log</div></div>
+<div class="gc cmd rv"><div class="cmdh"><span class="cmdn">mkdir</span><button class="cmdcp" onclick="copyCmd('mkdir')"><i data-lucide="copy" style="width:14px;height:14px"></i></button></div><div class="cmds">mkdir [options] dir_name</div><p class="cmdd">Make directory. -p creates nested folders.</p><div class="cmde"><span>$</span> mkdir -p projects/hack</div></div>
+<div class="gc cmd rv"><div class="cmdh"><span class="cmdn">nano</span><button class="cmdcp" onclick="copyCmd('nano')"><i data-lucide="copy" style="width:14px;height:14px"></i></button></div><div class="cmds">nano filename</div><p class="cmdd">Terminal text editor. Ctrl+X to exit.</p><div class="cmde"><span>$</span> nano /etc/hosts</div></div>
+<div class="gc cmd rv"><div class="cmdh"><span class="cmdn">apt update</span><button class="cmdcp" onclick="copyCmd('sudo apt update')"><i data-lucide="copy" style="width:14px;height:14px"></i></button></div><div class="cmds">sudo apt update</div><p class="cmdd">Update package lists — run before installing anything.</p><div class="cmde"><span>$</span> sudo apt update</div></div>
+<div class="gc cmd rv"><div class="cmdh"><span class="cmdn">apt upgrade</span><button class="cmdcp" onclick="copyCmd('sudo apt upgrade -y')"><i data-lucide="copy" style="width:14px;height:14px"></i></button></div><div class="cmds">sudo apt upgrade -y</div><p class="cmdd">Upgrade all packages to latest version.</p><div class="cmde"><span>$</span> sudo apt upgrade -y</div></div>
+<div class="gc cmd rv"><div class="cmdh"><span class="cmdn">chmod</span><button class="cmdcp" onclick="copyCmd('chmod +x')"><i data-lucide="copy" style="width:14px;height:14px"></i></button></div><div class="cmds">chmod [perms] file</div><p class="cmdd">Change file permissions. +x = executable.</p><div class="cmde"><span>$</span> chmod +x script.sh</div></div>
+</div></div></section>
+
+<!-- ROADMAP -->
+<section class="sec" id="roadmap" style="background:var(--bg2)"><div class="scc">
+<div class="sh rv"><div class="sl">// Roadmap</div><h2 class="st">Learning <span class="gt">Roadmap</span></h2><p class="sd">Beginner से Advanced तक का complete learning path.</p></div>
+<div style="position:relative">
+<div class="rml"></div>
+<div class="rmi"><div class="gc rmc rvl"><div class="rmlv b">🟢 Beginner — Month 1-2</div><h4>Linux Basics & Kali Setup</h4><div class="rmt"><span class="rmtp">Linux Fundamentals</span><span class="rmtp">Terminal Commands</span><span class="rmtp">File System</span><span class="rmtp">Permissions</span><span class="rmtp">Networking</span><span class="rmtp">Bash Scripting</span></div></div><div class="rmdw"><div class="rmdot b"></div></div><div class="rme"></div></div>
+<div class="rmi"><div class="rme"></div><div class="rmdw"><div class="rmdot b"></div></div><div class="gc rmc rvr"><div class="rmlv b">🟢 Beginner — Month 3-4</div><h4>Pentesting Fundamentals</h4><div class="rmt"><span class="rmtp">TCP/IP</span><span class="rmtp">Nmap</span><span class="rmtp">Wireshark</span><span class="rmtp">OSINT</span><span class="rmtp">OWASP Top 10</span><span class="rmtp">Burp Suite</span></div></div></div>
+<div class="rmi"><div class="gc rmc rvl"><div class="rmlv i">🔵 Intermediate — Month 5-7</div><h4>Web Application Hacking</h4><div class="rmt"><span class="rmtp">SQL Injection</span><span class="rmtp">XSS</span><span class="rmtp">CSRF</span><span class="rmtp">SSRF</span><span class="rmtp">IDOR</span><span class="rmtp">API Testing</span></div></div><div class="rmdw"><div class="rmdot i"></div></div><div class="rme"></div></div>
+<div class="rmi"><div class="rme"></div><div class="rmdw"><div class="rmdot i"></div></div><div class="gc rmc rvr"><div class="rmlv i">🔵 Intermediate — Month 8-10</div><h4>Network & System Hacking</h4><div class="rmt"><span class="rmtp">Metasploit</span><span class="rmtp">Privilege Escalation</span><span class="rmtp">Password Attacks</span><span class="rmtp">Wireless Hacking</span><span class="rmtp">Active Directory</span></div></div></div>
+<div class="rmi"><div class="gc rmc rvl"><div class="rmlv a">🟣 Advanced — Month 11-14</div><h4>Advanced Exploitation</h4><div class="rmt"><span class="rmtp">Buffer Overflow</span><span class="rmtp">Reverse Engineering</span><span class="rmtp">Malware Analysis</span><span class="rmtp">Custom Exploit</span><span class="rmtp">Shellcode</span></div></div><div class="rmdw"><div class="rmdot a"></div></div><div class="rme"></div></div>
+<div class="rmi"><div class="rme"></div><div class="rmdw"><div class="rmdot a"></div></div><div class="gc rmc rvr"><div class="rmlv a">🟣 Advanced — Month 15+</div><h4>Professional Pentester</h4><div class="rmt"><span class="rmtp">Red Teaming</span><span class="rmtp">OSCP</span><span class="rmtp">Bug Bounty</span><span class="rmtp">CTF</span><span class="rmtp">Freelance</span></div></div></div>
+</div></div></section>
+
+<!-- FAQ -->
+<section class="sec" id="faq"><div class="scc">
+<div class="sh rv"><div class="sl">// FAQ</div><h2 class="st">Frequently Asked <span class="gt">Questions</span></h2><p class="sd">Most common questions about Kali Linux answered.</p></div>
+<div class="faql">
+<div class="faqi rv"><div class="faqq" onclick="toggleFAQ(this)"><h4>What is Kali Linux and who made it?</h4><div class="faqic"><i data-lucide="plus" style="width:16px;height:16px"></i></div></div><div class="faqa"><div class="faqai">Kali Linux is a Debian-based Linux distribution developed by <strong>Offensive Security</strong>. Designed for penetration testing, security auditing, and digital forensics. Earlier "BackTrack", rebuilt as Kali in 2013. 600+ pre-installed security tools.</div></div></div>
+<div class="faqi rv"><div class="faqq" onclick="toggleFAQ(this)"><h4>Is Kali Linux legal? (क्या यह कानूनी है?)</h4><div class="faqic"><i data-lucide="plus" style="width:16px;height:16px"></i></div></div><div class="faqa"><div class="faqai">Yes, 100% legal and open source. But using its tools on systems <strong>without permission</strong> is illegal under IT Act 2000. Always take written permission before testing.</div></div></div>
+<div class="faqi rv"><div class="faqq" onclick="toggleFAQ(this)"><h4>What should I learn before Kali?</h4><div class="faqic"><i data-lucide="plus" style="width:16px;height:16px"></i></div></div><div class="faqa"><div class="faqai">Basic Linux commands, Computer Networking (IP, TCP/IP, DNS, HTTP), OS fundamentals. Python/Bash scripting is a bonus.</div></div></div>
+<div class="faqi rv"><div class="faqq" onclick="toggleFAQ(this)"><h4>Kali vs Ubuntu — difference?</h4><div class="faqic"><i data-lucide="plus" style="width:16px;height:16px"></i></div></div><div class="faqa"><div class="faqai">Both Debian-based. Ubuntu = general-purpose desktop OS. Kali = security testing only. Kali has 600+ hacking tools pre-installed, runs as root by default.</div></div></div>
+<div class="faqi rv"><div class="faqq" onclick="toggleFAQ(this)"><h4>Can I use Kali as daily driver?</h4><div class="faqic"><i data-lucide="plus" style="width:16px;height:16px"></i></div></div><div class="faqa"><div class="faqai"><strong>Not recommended.</strong> Kali is for security testing, not daily use. Many services run by default = security risk. Use Ubuntu/Fedora as daily driver, Kali in VM.</div></div></div>
+<div class="faqi rv"><div class="faqq" onclick="toggleFAQ(this)"><h4>What is OSCP certification?</h4><div class="faqic"><i data-lucide="plus" style="width:16px;height:16px"></i></div></div><div class="faqa"><div class="faqai">Most prestigious ethical hacking cert — 24hr practical exam, hack 5 machines. Prepare with TryHackMe, HackTheBox, PEN-200. Kali is default OS in OSCP exam.</div></div></div>
+<div class="faqi rv"><div class="faqq" onclick="toggleFAQ(this)"><h4>Can I run Kali on Android?</h4><div class="faqic"><i data-lucide="plus" style="width:16px;height:16px"></i></div></div><div class="faqa"><div class="faqai">Yes! <strong>Termux</strong> for some tools. <strong>Kali NetHunter</strong> for select devices. But full experience needs Laptop/Desktop.</div></div></div>
+</div></div></section>
+
+<!-- RESOURCES -->
+<section class="sec" id="resources" style="background:var(--bg2)"><div class="scc">
+<div class="sh rv"><div class="sl">// Resources</div><h2 class="st">Useful <span class="gt">Resources</span></h2><p class="sd">Best resources to learn Kali Linux and ethical hacking.</p></div>
+<div class="rsg">
+<div class="gc rs rv"><div class="rsic"><i data-lucide="globe" style="width:24px;height:24px"></i></div><h4>Official Website</h4><p>Downloads, docs, blog posts.</p><a href="https://www.kali.org" target="_blank" rel="noopener" class="rsl">kali.org <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a></div>
+<div class="gc rs rv"><div class="rsic"><i data-lucide="book-open" style="width:24px;height:24px"></i></div><h4>Documentation</h4><p>Official docs — installation to tools.</p><a href="https://www.kali.org/docs/" target="_blank" rel="noopener" class="rsl">Docs <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a></div>
+<div class="gc rs rv"><div class="rsic"><i data-lucide="message-circle" style="width:24px;height:24px"></i></div><h4>Kali Forums</h4><p>Community support.</p><a href="https://forums.kali.org/" target="_blank" rel="noopener" class="rsl">Forums <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a></div>
+<div class="gc rs rv"><div class="rsic"><i data-lucide="youtube" style="width:24px;height:24px"></i></div><h4>YouTube</h4><p>Video tutorials — Hindi & English.</p><a href="https://www.youtube.com/results?search_query=kali+linux+tutorial+hindi" target="_blank" rel="noopener" class="rsl">Tutorials <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a></div>
+<div class="gc rs rv"><div class="rsic"><i data-lucide="graduation-cap" style="width:24px;height:24px"></i></div><h4>TryHackMe</h4><p>Interactive cybersecurity learning.</p><a href="https://tryhackme.com/" target="_blank" rel="noopener" class="rsl">TryHackMe <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a></div>
+<div class="gc rs rv"><div class="rsic"><i data-lucide="flag" style="width:24px;height:24px"></i></div><h4>HackTheBox</h4><p>Practice vulnerable machines.</p><a href="https://www.hackthebox.com/" target="_blank" rel="noopener" class="rsl">HackTheBox <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a></div>
+<div class="gc rs rv"><div class="rsic"><i data-lucide="shield" style="width:24px;height:24px"></i></div><h4>Offensive Security</h4><p>OSCP & professional training.</p><a href="https://www.offsec.com/" target="_blank" rel="noopener" class="rsl">OffSec <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a></div>
+<div class="gc rs rv"><div class="rsic"><i data-lucide="github" style="width:24px;height:24px"></i></div><h4>GitLab</h4><p>Kali source code.</p><a href="https://gitlab.com/kalilinux" target="_blank" rel="noopener" class="rsl">GitLab <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a></div>
+</div></div></section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact"><div class="scc">
+<div class="ctab rv">
+<h2 class="st" style="margin-bottom:1rem">Need Help? <span class="gt">Let's Talk!</span></h2>
+<p>कोई सवाल हो — Kali Linux, Ethical Hacking, Career Guidance — या कोई Website/Application बनवानी हो? Feel free to reach out! 💬</p>
+<a href="mailto:surajorg641@gmail.com" class="ctaem"><i data-lucide="mail" style="width:24px;height:24px"></i> surajorg641@gmail.com</a>
+<p class="ctasub">📧 Email anytime — We'll get back to you ASAP!</p>
+</div></div></section>
+
+<!-- FOOTER -->
+<footer><div class="ftc">
+<div class="ftg">
+<div class="ftbr"><a href="#" class="nb"><div class="nbi">K</div><div class="nbt">Kali<span>Master</span></div></a><p>Kali Linux Master Guide — A to Z tools, complete guide from beginner to advanced.</p><div class="ftsc"><a href="#" class="fts"><i data-lucide="twitter" style="width:16px;height:16px"></i></a><a href="#" class="fts"><i data-lucide="github" style="width:16px;height:16px"></i></a><a href="#" class="fts"><i data-lucide="youtube" style="width:16px;height:16px"></i></a><a href="mailto:surajorg641@gmail.com" class="fts"><i data-lucide="mail" style="width:16px;height:16px"></i></a></div></div>
+<div class="ftcl"><h5>Quick Links</h5><a href="#about">About Kali</a><a href="#installation">Installation</a><a href="#tools">A-Z Tools</a><a href="#commands">Commands</a><a href="#roadmap">Roadmap</a></div>
+<div class="ftcl"><h5>Learning</h5><a href="#faq">FAQ</a><a href="#resources">Resources</a><a href="https://tryhackme.com" target="_blank">TryHackMe</a><a href="https://www.hackthebox.com" target="_blank">HackTheBox</a></div>
+<div class="ftcl"><h5>Contact</h5><a href="mailto:surajorg641@gmail.com">📧 Email Us</a><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Disclaimer</a></div>
+</div>
+<div class="ftbt"><p>© 2024 Kali Linux Master Guide. Made with <span class="heart">🩷</span> for Hackers.</p><div class="ftbl"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Disclaimer</a></div></div>
+<div class="ftcr"><p>Designed by <strong>Suraj</strong> | Coded by <strong>Suraj</strong> <span class="heart">❤</span></p></div>
+</div></footer>
+
+<button class="btt" id="btt" aria-label="Back to top"><i data-lucide="chevron-up" style="width:24px;height:24px"></i></button>
+
+<script>
+// INIT ICONS
+lucide.createIcons();
+
+// LOADER
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('h')},1500)});
+
+// NAV SCROLL
+var nav=document.getElementById('navbar');
+window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>50)});
+
+// READING PROGRESS
+var rp=document.getElementById('rp');
+window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-window.innerHeight;rp.style.width=(window.scrollY/h)*100+'%'});
+
+// BACK TO TOP
+var btt=document.getElementById('btt');
+window.addEventListener('scroll',function(){btt.classList.toggle('vis',window.scrollY>400)});
+btt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+// MOBILE MENU
+var mobT=document.getElementById('mobToggle'),mm=document.getElementById('mobileMenu'),mOpen=false;
+mobT.addEventListener('click',function(){mOpen=!mOpen;mm.classList.toggle('open',mOpen)});
+function closeMob(){mOpen=false;mm.classList.remove('open')}
+
+// THEME
+var thBtn=document.getElementById('themeToggle'),dark=true;
+thBtn.addEventListener('click',function(){dark=!dark;document.documentElement.setAttribute('data-theme',dark?'dark':'light');document.getElementById('themeIcon').setAttribute('data-lucide',dark?'moon':'sun');lucide.createIcons()});
+
+// SEARCH
+var sM=document.getElementById('searchModal'),sI=document.getElementById('searchInput');
+document.getElementById('searchBtn').addEventListener('click',function(){sM.classList.add('open');setTimeout(function(){sI.focus()},100)});
+sM.addEventListener('click',function(e){if(e.target===sM)sM.classList.remove('open')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')sM.classList.remove('open');if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();sM.classList.add('open');setTimeout(function(){sI.focus()},100)}});
+sI.addEventListener('input',function(e){var q=e.target.value.toLowerCase();document.querySelectorAll('.sri').forEach(function(i){i.style.display=i.textContent.toLowerCase().includes(q)||!q?'block':'none'})});
+document.querySelectorAll('.sri').forEach(function(i){i.addEventListener('click',function(){var t=i.getAttribute('data-target');if(t){sM.classList.remove('open');document.querySelector(t).scrollIntoView({behavior:'smooth'})}})});
+
+// INSTALL TABS
+document.querySelectorAll('.itab').forEach(function(tab){tab.addEventListener('click',function(){document.querySelectorAll('.itab').forEach(function(t){t.classList.remove('act')});document.querySelectorAll('.ic').forEach(function(c){c.classList.remove('act')});tab.classList.add('act');document.getElementById('tab-'+tab.dataset.tab).classList.add('act')})});
+
+// TOOL FILTER
+document.querySelectorAll('.tfb').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.tfb').forEach(function(b){b.classList.remove('act')});btn.classList.add('act');var cat=btn.dataset.cat;document.querySelectorAll('.azc').forEach(function(card){if(cat==='all'||card.dataset.cat===cat){card.classList.remove('hid');card.style.display=''}else{card.classList.add('hid');card.style.display='none'}})})});
+
+// FAQ
+function toggleFAQ(el){var item=el.parentElement,ans=item.querySelector('.faqa'),isOpen=item.classList.contains('open');document.querySelectorAll('.faqi').forEach(function(i){i.classList.remove('open');i.querySelector('.faqa').style.maxHeight='0'});if(!isOpen){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px'}}
+
+// COPY COMMAND
+function copyCmd(cmd){navigator.clipboard.writeText(cmd).then(function(){var t=document.createElement('div');t.textContent='📋 Copied: '+cmd;t.style.cssText='position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--g);color:#0a0e17;padding:.75rem 1.5rem;border-radius:.75rem;font-weight:600;font-size:.875rem;z-index:9999;animation:fiu .3s ease';document.body.appendChild(t);setTimeout(function(){t.remove()},2000)})}
+
+// SCROLL REVEAL
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(function(el){obs.observe(el)});
+
+// ACTIVE NAV LINK
+var navLinks=document.querySelectorAll('.nl a');
+window.addEventListener('scroll',function(){var cur='';document.querySelectorAll('section[id]').forEach(function(s){if(window.scrollY>=s.offsetTop-200)cur=s.id});navLinks.forEach(function(l){l.classList.toggle('act',l.getAttribute('href')==='#'+cur)})});
+</script>
+</body>
+</html>
